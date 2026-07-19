@@ -1,0 +1,95 @@
+title: My Blog
+subtitle: A clean space for ideas
+description: A personal blog powered by Hexo and Dawn.
+keywords:
+author: Your Name
+language: zh-CN
+timezone: Asia/Shanghai
+
+# Use your production URL here. For a project site, also set root to /repository-name/.
+url: https://example.com
+root: /
+permalink: posts/:abbrlink/
+permalink_defaults:
+
+abbrlink:
+  alg: crc16
+  rep: hex
+
+pretty_urls:
+  trailing_index: true
+  trailing_html: true
+
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+
+external_link:
+  enable: true
+  field: site
+  exclude: ""
+
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+
+syntax_highlighter: highlight.js
+highlight:
+  line_number: false
+  auto_detect: true
+  tab_replace: ""
+  wrap: false
+  hljs: true
+
+index_generator:
+  path: ""
+  per_page: 10
+  order_by: -date
+
+default_category: uncategorized
+category_map:
+tag_map:
+
+meta_generator: true
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+updated_option: mtime
+
+per_page: 10
+pagination_dir: page
+
+theme: dawn
+
+mathjax:
+  tags: none
+  single_dollars: true
+  cjk_width: 0.9
+  normal_width: 0.6
+  append_css: true
+  every_page: true
+
+feed:
+  type: atom
+  path: atom.xml
+  limit: 20
+  hub:
+  content: true
+  content_limit:
+  content_limit_delim: " "
+  order_by: -date
+
+search:
+  path: search.json
+  field: all
+  content: true

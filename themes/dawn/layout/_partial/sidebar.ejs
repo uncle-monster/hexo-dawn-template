@@ -1,0 +1,70 @@
+<aside class="site-sidebar" id="sidebar">
+  <button class="sidebar-collapse-btn" id="sidebar-collapse-btn" title="折叠侧边栏" aria-label="折叠侧边栏">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <div class="sidebar-inner">
+    <%
+      var isPostWithToc = false;
+      if (page.layout === 'post' && theme.toc.enable && (typeof page.toc === 'undefined' || page.toc !== false)) {
+        var tocContent = toc(page.content, { list_number: false, max_depth: theme.toc.max_depth });
+        if (tocContent && tocContent.trim()) {
+          isPostWithToc = true;
+        }
+      }
+    %>
+    <% if (isPostWithToc) { %>
+    <div class="sidebar-toc sidebar-toc--full">
+      <div class="sidebar-toc-header">
+        <h3 class="sidebar-toc-title">目录</h3>
+        <button class="toc-expand-all-btn" id="toc-expand-all-btn" title="展开全部目录" aria-label="展开全部目录">
+          <svg class="toc-expand-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="sidebar-toc-content">
+        <%- tocContent %>
+      </div>
+    </div>
+    <% } else { %>
+    <div class="sidebar-profile">
+      <a href="<%= url_for('/') %>" class="profile-avatar-link animate-entry animate-delay-0">
+        <img src="<%= url_for(theme.avatar) %>" alt="<%= config.author %>" class="profile-avatar">
+      </a>
+      <a href="<%= url_for('/') %>" class="profile-name animate-entry animate-delay-0"><%= config.author %></a>
+      <p class="profile-bio animate-entry animate-delay-80"><%= config.subtitle %></p>
+    </div>
+
+    <nav class="sidebar-nav animate-stagger-50">
+      <% for (var name in theme.menu) { %>
+        <a href="<%= url_for(theme.menu[name]) %>" class="sidebar-nav-item animate-entry">
+          <span class="nav-icon">
+            <% if (name === '首页') { %><i class="fa fa-home"></i><% } %>
+            <% if (name === '归档') { %><i class="fa fa-archive"></i><% } %>
+            <% if (name === '分类') { %><i class="fa fa-folder"></i><% } %>
+            <% if (name === '标签') { %><i class="fa fa-tags"></i><% } %>
+            <% if (name === '关于') { %><i class="fa fa-user"></i><% } %>
+            <% if (name === '友链') { %><i class="fa fa-link"></i><% } %>
+          </span>
+          <span class="nav-label"><%= name %></span>
+        </a>
+      <% } %>
+    </nav>
+
+    <div class="sidebar-social animate-entry animate-delay-240">
+      <% if (theme.social) { %>
+        <% for (var name in theme.social) { %>
+          <a href="<%= theme.social[name] %>" class="social-link" target="_blank" rel="noopener" title="<%= name %>">
+            <% if (name === 'GitHub') { %><i class="fa fa-github"></i><% } %>
+            <% if (name === 'Email') { %><i class="fa fa-envelope"></i><% } %>
+            <% if (name === 'RSS') { %><i class="fa fa-rss"></i><% } %>
+            <% if (name === 'Twitter') { %><i class="fa fa-twitter"></i><% } %>
+          </a>
+        <% } %>
+      <% } %>
+    </div>
+
+    <div class="sidebar-footer-info animate-entry animate-delay-240">
+      <span>&copy; <%= theme.footer.since %> <%= config.author %></span>
+    </div>
+    <% } %>
+  </div>
+</aside>

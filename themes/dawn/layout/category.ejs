@@ -1,0 +1,34 @@
+<div class="category-page">
+  <% if (!page.category) { %>
+    <h2 class="page-title animate-entry animate-delay-0">分类</h2>
+    <div class="category-cloud animate-stagger-40">
+      <% site.categories.each(function(cat) { %>
+        <a href="<%= url_for(cat.path) %>" class="category-item animate-entry">
+          <span class="category-name"><%= cat.name %></span>
+          <span class="category-count"><%= cat.posts.length %></span>
+        </a>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <h2 class="page-title animate-entry animate-delay-0">分类：<%= page.category %></h2>
+    <div class="category-count">共 <%= page.posts.length %> 篇文章</div>
+    <div class="posts-list animate-stagger-60">
+      <% page.posts.each(function(post) { %>
+        <article class="post-card animate-entry">
+          <div class="post-card-body">
+            <h2 class="post-card-title">
+              <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+            </h2>
+            <div class="post-card-meta">
+              <span class="meta-item">
+                <i class="fa fa-calendar"></i>
+                <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+              </span>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  <% } %>
+</div>
+<%- partial('_partial/pagination', {}, {}) %>

@@ -1,0 +1,10 @@
+<header class="site-header">
+  <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="header-nav animate-stagger-50">
+    <% for (var name in theme.menu) { %>
+      <a href="<%= url_for(theme.menu[name]) %>" class="nav-item animate-entry"><%= name %></a>
+    <% } %>
+  </nav>
+</header>

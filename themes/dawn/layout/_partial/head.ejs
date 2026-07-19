@@ -1,0 +1,49 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title><% if (page.__index) { %><%= config.title %> - <%= config.subtitle %><% } else if (page.title) { %><%= page.title %> | <%= config.title %><% } else { %><%= config.title %><% } %></title>
+<% if (page.description) { %>
+<meta name="description" content="<%= page.description %>">
+<% } else if (config.description) { %>
+<meta name="description" content="<%= config.description %>">
+<% } %>
+<% if (config.keywords) { %>
+<meta name="keywords" content="<%= config.keywords %>">
+<% } %>
+<meta name="author" content="<%= config.author %>">
+<link rel="alternate" href="<%= url_for('/atom.xml') %>" title="<%= config.title %>" type="application/atom+xml">
+<link rel="stylesheet" href="<%= theme.cdn.fontawesome %>">
+<link rel="stylesheet" href="<%= url_for('css/style.css') %>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="<%= theme.cdn.highlightjs %>github.min.css" media="(prefers-color-scheme: light)">
+<link rel="stylesheet" href="<%= theme.cdn.highlightjs %>github-dark.min.css" media="(prefers-color-scheme: dark)">
+<% if (theme.giscus.enable && (page.comments !== false)) { %>
+<script>var giscusTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';</script>
+<% } %>
+<% if (page.favicon) { %>
+<link rel="icon" href="<%= url_for(page.favicon) %>">
+<% } else if (theme.favicon) { %>
+<link rel="icon" href="<%= url_for(theme.favicon) %>">
+<% } %>
+<script>
+(function() {
+  var saved = localStorage.getItem('dawn-theme');
+  if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.classList.add('dark');
+  }
+})();
+</script>
+<% if (theme.analytics && theme.analytics.baidu && theme.analytics.baidu.enable && theme.analytics.baidu.tracking_id) { %>
+<!-- Baidu Analytics -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?<%= theme.analytics.baidu.tracking_id %>";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<% } %>

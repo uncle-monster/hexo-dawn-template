@@ -1,0 +1,33 @@
+<div class="tag-page">
+  <% if (!page.tag) { %>
+    <h2 class="page-title animate-entry animate-delay-0">标签</h2>
+    <div class="tag-cloud animate-stagger-40">
+      <% site.tags.each(function(tag) { %>
+        <a href="<%= url_for(tag.path) %>" class="tag-cloud-item animate-entry" style="font-size: <%= 14 + Math.min(tag.posts.length * 4, 26) %>px">
+          <%= tag.name %><sup><%= tag.posts.length %></sup>
+        </a>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <h2 class="page-title animate-entry animate-delay-0">标签：<%= page.tag %></h2>
+    <div class="tag-count">共 <%= page.posts.length %> 篇文章</div>
+    <div class="posts-list animate-stagger-60">
+      <% page.posts.each(function(post) { %>
+        <article class="post-card animate-entry">
+          <div class="post-card-body">
+            <h2 class="post-card-title">
+              <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+            </h2>
+            <div class="post-card-meta">
+              <span class="meta-item">
+                <i class="fa fa-calendar"></i>
+                <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+              </span>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  <% } %>
+</div>
+<%- partial('_partial/pagination', {}, {}) %>

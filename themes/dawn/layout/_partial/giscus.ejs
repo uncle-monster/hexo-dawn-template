@@ -1,0 +1,25 @@
+<% if (theme.giscus.enable && (typeof page.comment === 'undefined' || page.comment !== false) && (typeof page.comments === 'undefined' || page.comments !== false)) { %>
+<div class="post-comments">
+  <div class="comments-header">
+    <h3>评论</h3>
+  </div>
+  <script>
+    var giscusTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+  </script>
+  <script src="https://giscus.app/client.js"
+    data-repo="<%= theme.giscus.repo %>"
+    data-repo-id="<%= theme.giscus.repo_id %>"
+    data-category="<%= theme.giscus.category %>"
+    data-category-id="<%= theme.giscus.category_id %>"
+    data-mapping="<%= theme.giscus.mapping %>"
+    data-strict="<%= theme.giscus.strict %>"
+    data-reactions-enabled="<%= theme.giscus.reactions_enabled %>"
+    data-emit-metadata="<%= theme.giscus.emit_metadata %>"
+    data-input-position="<%= theme.giscus.input_position %>"
+    data-theme="<%= theme.giscus.dark_theme || 'dark' %>"
+    data-lang="<%= theme.giscus.lang %>"
+    crossorigin="anonymous"
+    async>
+  </script>
+</div>
+<% } %>

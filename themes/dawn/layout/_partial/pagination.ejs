@@ -1,0 +1,17 @@
+<% if (page.total > 1) { %>
+<nav class="pagination animate-entry animate-delay-0">
+  <% if (page.prev) { %>
+    <a href="<%= url_for(page.prev_link) %>" class="page-btn prev">← 上一页</a>
+  <% } %>
+  <% for (var i = 1; i <= page.total; i++) { %>
+    <% if (i === page.current) { %>
+      <span class="page-number current"><%= i %></span>
+    <% } else { %>
+      <a href="<%= url_for(i === 1 ? page.base : page.base + config.pagination_dir + '/' + i + '/') %>" class="page-number"><%= i %></a>
+    <% } %>
+  <% } %>
+  <% if (page.next) { %>
+    <a href="<%= url_for(page.next_link) %>" class="page-btn next">下一页 →</a>
+  <% } %>
+</nav>
+<% } %>

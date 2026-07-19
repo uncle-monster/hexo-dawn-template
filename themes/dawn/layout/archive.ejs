@@ -1,0 +1,22 @@
+<div class="archive-page">
+  <h2 class="page-title animate-entry animate-delay-0">归档</h2>
+  <div class="archive-count">共 <%= site.posts.length %> 篇文章</div>
+  <div class="archive-list">
+    <% var currentYear = 0; var yearGroupOpen = false; %>
+    <% page.posts.each(function(post) { %>
+      <% var postYear = date(post.date, 'YYYY'); %>
+      <% if (postYear !== currentYear) { %>
+        <% if (yearGroupOpen) { %></div><% } %>
+        <% currentYear = postYear; yearGroupOpen = true; %>
+        <h3 class="archive-year animate-entry animate-delay-80"><%= currentYear %></h3>
+        <div class="archive-year-items animate-stagger-40">
+      <% } %>
+      <div class="archive-item animate-entry">
+        <time class="archive-date" datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'MM-DD') %></time>
+        <a href="<%= url_for(post.path) %>" class="archive-title"><%= post.title %></a>
+      </div>
+    <% }); %>
+    <% if (yearGroupOpen) { %></div><% } %>
+  </div>
+</div>
+<%- partial('_partial/pagination', {}, {}) %>

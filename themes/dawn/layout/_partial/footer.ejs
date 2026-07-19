@@ -1,0 +1,33 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <% if (theme.footer.beian.enable && theme.footer.beian.icp) { %>
+    <div class="footer-beian">
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener"><%= theme.footer.beian.icp %></a>
+    </div>
+    <% } %>
+    <div class="footer-copyright">
+      &copy; <%= theme.footer.since %>–<%= date(new Date(), 'YYYY') %> <%= theme.footer.copyright || config.author %>
+    </div>
+    <% if (theme.footer.runtime && theme.footer.runtime.enable && theme.footer.runtime.start) { %>
+    <div class="footer-runtime">
+      网站已运行 <span id="runtime-days">0</span> 天
+    </div>
+    <% } %>
+    <% if (theme.footer.powered) { %>
+    <div class="footer-powered">
+      Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &amp; <span>Dawn</span>
+    </div>
+    <% } %>
+  </div>
+</footer>
+<% if (theme.footer.runtime && theme.footer.runtime.enable && theme.footer.runtime.start) { %>
+<script>
+  (function() {
+    var el = document.getElementById('runtime-days');
+    if (el) {
+      var start = new Date('<%= theme.footer.runtime.start %>T00:00:00');
+      el.textContent = Math.floor((Date.now() - start.getTime()) / 86400000);
+    }
+  })();
+</script>
+<% } %>

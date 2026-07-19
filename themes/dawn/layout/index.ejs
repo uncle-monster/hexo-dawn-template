@@ -1,0 +1,51 @@
+<div class="posts-list animate-stagger-60">
+  <% (page.posts || site.posts).each(function(post) { %>
+  <article class="post-card animate-entry">
+    <% if (post.cover) { %>
+    <div class="post-card-cover">
+      <a href="<%= url_for(post.path) %>">
+        <img src="<%= url_for(post.cover) %>" alt="<%= post.title %>">
+      </a>
+    </div>
+    <% } %>
+    <div class="post-card-body">
+      <h2 class="post-card-title">
+        <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+      </h2>
+      <div class="post-card-meta">
+        <% if (theme.post.meta.created_at) { %>
+        <span class="meta-item">
+          <i class="fa fa-calendar"></i>
+          <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+        </span>
+        <% } %>
+        <% if (theme.post.meta.categories && post.categories.length) { %>
+        <span class="meta-item">
+          <i class="fa fa-folder"></i>
+          <% post.categories.each(function(cat) { %>
+            <a href="<%= url_for(cat.path) %>"><%= cat.name %></a>
+          <% }); %>
+        </span>
+        <% } %>
+        <% if (theme.post.meta.tags && post.tags.length) { %>
+        <span class="meta-item">
+          <i class="fa fa-tags"></i>
+          <% post.tags.each(function(tag) { %>
+            <a href="<%= url_for(tag.path) %>"><%= tag.name %></a>
+          <% }); %>
+        </span>
+        <% } %>
+      </div>
+      <div class="post-card-excerpt">
+        <% if (post.excerpt) { %>
+          <%- post.excerpt %>
+        <% } else { %>
+          <%- post.content.substring(0, 200) %>...
+        <% } %>
+      </div>
+      <a href="<%= url_for(post.path) %>" class="post-card-more">阅读全文 →</a>
+    </div>
+  </article>
+  <% }); %>
+</div>
+<%- partial('_partial/pagination', {}, {}) %>

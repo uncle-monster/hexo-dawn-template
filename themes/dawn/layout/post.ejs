@@ -1,0 +1,71 @@
+<article class="post-full">
+  <header class="post-header">
+    <h1 class="post-title animate-entry animate-delay-0"><%= page.title %></h1>
+    <div class="post-meta animate-entry animate-delay-80">
+      <% if (theme.post.meta.created_at) { %>
+      <span class="meta-item">
+        <i class="fa fa-calendar"></i>
+        <time datetime="<%= date(page.date, 'YYYY-MM-DD') %>">发布于 <%= date(page.date, 'YYYY-MM-DD') %></time>
+      </span>
+      <% } %>
+      <% if (theme.post.meta.updated_at && page.updated) { %>
+      <span class="meta-item">
+        <i class="fa fa-edit"></i>
+        <time datetime="<%= date(page.updated, 'YYYY-MM-DD') %>">更新于 <%= date(page.updated, 'YYYY-MM-DD') %></time>
+      </span>
+      <% } %>
+      <% if (theme.post.meta.categories && page.categories && page.categories.length) { %>
+      <span class="meta-item">
+        <i class="fa fa-folder"></i>
+        <% page.categories.each(function(cat) { %>
+          <a href="<%= url_for(cat.path) %>"><%= cat.name %></a>
+        <% }); %>
+      </span>
+      <% } %>
+    </div>
+    <% if (page.tags && page.tags.length) { %>
+    <div class="post-tags animate-entry animate-delay-80">
+      <% page.tags.each(function(tag) { %>
+        <a href="<%= url_for(tag.path) %>" class="tag-badge">#<%= tag.name %></a>
+      <% }); %>
+    </div>
+    <% } %>
+  </header>
+
+  <% if (page.cover) { %>
+  <div class="post-cover animate-entry animate-delay-80">
+    <img src="<%= url_for(page.cover) %>" alt="<%= page.title %>">
+  </div>
+  <% } %>
+
+  <div class="post-content">
+    <%- page.content %>
+  </div>
+
+  <% if (theme.post.copyright.enable) { %>
+  <div class="post-copyright animate-entry animate-delay-300">
+    <p><strong>本文作者：</strong><%= config.author %></p>
+    <p><strong>本文链接：</strong><a href="<%= url_for(page.path) %>"><%= url_for(page.path) %></a></p>
+    <p><strong>版权声明：</strong>本文采用 <a href="<%= theme.post.copyright.license_url %>" target="_blank" rel="noopener"><%= theme.post.copyright.license %></a> 许可协议</p>
+  </div>
+  <% } %>
+</article>
+
+<% if (theme.post.navigation) { %>
+<nav class="post-navigation animate-entry animate-delay-300">
+  <% if (page.prev) { %>
+    <a href="<%= url_for(page.prev.path) %>" class="post-nav-item prev" title="<%= page.prev.title %>">
+      <span class="nav-arrow">←</span>
+      <span class="nav-text"><%= page.prev.title %></span>
+    </a>
+  <% } %>
+  <% if (page.next) { %>
+    <a href="<%= url_for(page.next.path) %>" class="post-nav-item next" title="<%= page.next.title %>">
+      <span class="nav-text"><%= page.next.title %></span>
+      <span class="nav-arrow">→</span>
+    </a>
+  <% } %>
+</nav>
+<% } %>
+
+<%- partial('_partial/giscus', {}, {}) %>

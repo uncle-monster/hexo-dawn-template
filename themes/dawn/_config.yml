@@ -1,0 +1,96 @@
+# Dawn theme configuration
+
+# Site branding
+logo: /img/avatar.svg
+avatar: /img/avatar.svg
+favicon: /img/favicon.svg
+
+# Navigation menu
+menu:
+  首页: /
+  归档: /archives/
+  分类: /categories/
+  标签: /tags/
+
+# Sidebar settings
+sidebar:
+  enable: true
+  position: left  # left or right
+
+# Table of Contents
+toc:
+  enable: true
+  number: true
+  max_depth: 6
+
+# Dark mode
+darkmode:
+  enable: true
+  default: auto  # auto, light, dark
+
+# Comments - Giscus
+giscus:
+  enable: false
+  repo: ""
+  repo_id: ""
+  category: ""
+  category_id: ""
+  mapping: pathname
+  strict: false
+  reactions_enabled: true
+  emit_metadata: false
+  input_position: top
+  lang: zh-CN
+
+# Math
+math:
+  enable: true
+  engine: mathjax  # mathjax or katex
+
+# Code block
+codeblock:
+  clipboard: true
+  line_number: true
+
+# Footer
+footer:
+  since: 2026
+  copyright: ""
+  powered: true
+  runtime:
+    enable: false
+    start: "2026-01-01"
+  beian:
+    enable: false
+    icp: ''
+
+# Social links
+social:
+  RSS: /atom.xml
+
+# Post settings
+post:
+  meta:
+    created_at: true
+    updated_at: true
+    categories: true
+    tags: true
+  navigation: true
+  copyright:
+    enable: true
+    license: CC BY-NC-SA 4.0
+    license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+# RSS
+rss: /atom.xml
+
+# Analytics are disabled until a site owner supplies their own ID.
+analytics:
+  baidu:
+    enable: false
+    tracking_id: ""
+
+# CDN
+cdn:
+  fontawesome: https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css
+  highlightjs: https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/
